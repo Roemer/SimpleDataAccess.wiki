@@ -83,29 +83,30 @@ Here are some simple samples to get you started:
 // Get all entities from a table (sorted by the primary key here)
 $query = new Query();
 $query->AddOrder(MarkerColumns::MarkerID, SortDirection::ASC);
-$entityList = EntityHandler::GetEntityList('Marker', $query);
+$entityList = new EntityHandler()->GetEntityList('Marker', $query);
 
 // Get an entity by a field (primary key here)
 $query = new Query();
 $query->Add(new EqCrit(MarkerColumns::MarkerID, $entityID));
-$foundEntity = EntityHandler::GetEntity('Marker', $query);
+$foundEntity = new EntityHandler()->GetEntity('Marker', $query);
 
 // Delete an entity
-EntityHandler::Delete($entity);
+new EntityHandler()->Delete($entity);
 
 // Delete an entity withoud loading it (by primary key)
 $query = new Query();
 $query->Add(new EqCrit(MarkerColumns::MarkerID, $entityID));
-EntityHandler::BatchDelete('Marker', $query);
+new EntityHandler()->BatchDelete('Marker', $query);
 
 // Save an entity (generates insert if it is a new entity and an update if the entity was loaded before)
-EntityHandler::Save($entity);
+new EntityHandler()->Save($entity);
 ```
 There are some more samples here: [PHP\_Samples](PHP_Samples.md)
 
 # Debug Mode #
 If you want to see the queries which it generates, just set
 ```php
-EntityHandler::$DEBUG = true;
+$entityHandler = new EntityHandler();
+$entityHandler->$DEBUG = true;
 ```
 before calling the functions from **EntityHandler**
