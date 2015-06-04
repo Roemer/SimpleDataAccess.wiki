@@ -13,7 +13,7 @@ $statusOr = new OrCrit();
 $statusOr->Add(new GtCrit(SomeColumns::Status, 1));
 $statusOr->Add(new GtCrit(SomeColumns::Status, 3));
 $query->Add($statusOr);
-new EntityHandler()->GetEntityList('SomeEntity', $query);
+new EntityHandler($connectionProvider)->GetEntityList('SomeEntity', $query);
 ```
 
 ### Exclude Fields when Selecting ###
@@ -22,7 +22,7 @@ new EntityHandler()->GetEntityList('SomeEntity', $query);
 $query = new Query();
 $query->Add(new EqCrit(MarkerImageColumns::MarkerImageID, $entityID));
 $query->AddExcludeField(MarkerImageColumns::Data);
-new EntityHandler()->GetEntity('MarkerImage', $query);
+new EntityHandler($connectionProvider)->GetEntity('MarkerImage', $query);
 ```
 
 ### Exclude Fields when Updating ###
@@ -36,5 +36,5 @@ if (!$withData) {
 	$excludeFields[] = MarkerImageColumns::ImageWidth;
 	$excludeFields[] = MarkerImageColumns::ImageHeight;
 }
-new EntityHandler()->Save($entity, $excludeFields);
+new EntityHandler($connectionProvider)->Save($entity, $excludeFields);
 ```
