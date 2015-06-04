@@ -7,7 +7,7 @@ The whole thing is just one file. Just download the library from the downloads, 
 # Connection Setup #
 To setup the Connection to your database just call this line of code with your values before using anything from the **EntityHandler**.
 ```php
-ConnectionProvider::SetDatabase('dbuser', 'dbpassword', 'dbname');
+$connectionProvider = new ConnectionProvider('dbuser', 'dbpassword', 'dbname');
 ```
 
 # Entity Generation #
@@ -83,30 +83,30 @@ Here are some simple samples to get you started:
 // Get all entities from a table (sorted by the primary key here)
 $query = new Query();
 $query->AddOrder(MarkerColumns::MarkerID, SortDirection::ASC);
-$entityList = new EntityHandler()->GetEntityList('Marker', $query);
+$entityList = new EntityHandler($connectionProvider)->GetEntityList('Marker', $query);
 
 // Get an entity by a field (primary key here)
 $query = new Query();
 $query->Add(new EqCrit(MarkerColumns::MarkerID, $entityID));
-$foundEntity = new EntityHandler()->GetEntity('Marker', $query);
+$foundEntity = new EntityHandler($connectionProvider)->GetEntity('Marker', $query);
 
 // Delete an entity
-new EntityHandler()->Delete($entity);
+new EntityHandler($connectionProvider)->Delete($entity);
 
 // Delete an entity withoud loading it (by primary key)
 $query = new Query();
 $query->Add(new EqCrit(MarkerColumns::MarkerID, $entityID));
-new EntityHandler()->BatchDelete('Marker', $query);
+new EntityHandler($connectionProvider)->BatchDelete('Marker', $query);
 
 // Save an entity (generates insert if it is a new entity and an update if the entity was loaded before)
-new EntityHandler()->Save($entity);
+new EntityHandler($connectionProvider)->Save($entity);
 ```
 There are some more samples here: [PHP\_Samples](PHP_Samples.md)
 
 # Debug Mode #
 If you want to see the queries which it generates, just set
 ```php
-$entityHandler = new EntityHandler();
+$entityHandler = new EntityHandler($connectionProvider);
 $entityHandler->$DEBUG = true;
 ```
 before calling the functions from **EntityHandler**
